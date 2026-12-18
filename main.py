@@ -111,6 +111,19 @@ def 분석하고_출력하기(남김, 설정):
         print("전체 평균: 분석할 행이 없습니다")
 
 
+def 내보내기(결과, 경로="결과.csv"):
+    """과목별 분석 결과를 CSV 파일로 저장한다."""
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["과목", "합계", "건수", "최댓값"])
+
+        for 분류, 값 in sorted(결과.items(), key=lambda x: -x[1][0]):
+            쓰기.writerow([분류, 값[0], 값[1], 값[2]])
+
+    print("CSV 저장 완료:", 경로)
+
+
+
 def main():
     설정 = config.설정()
     print("=== %s 분석 ===" % 설정["이름"])
@@ -125,7 +138,7 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
-
+    내보내기(묶기(남김))
 
 if __name__ == "__main__":
-    main()
+     main()
