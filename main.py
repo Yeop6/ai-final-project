@@ -9,7 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세ㅇ요.
 """
 import csv
-
+import sys
 import config
 
 
@@ -124,8 +124,19 @@ def 내보내기(결과, 경로="결과.csv"):
 
 
 
+
 def main():
-    설정 = config.설정()
+    if len(sys.argv) >= 2:
+        이름 = sys.argv[1]
+    else:
+        이름 = config.사용할_도메인
+
+    if 이름 not in config.DOMAINS:
+        print("존재하지 않는 도메인입니다:", 이름)
+        return
+
+    설정 = config.DOMAINS[이름]
+
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
